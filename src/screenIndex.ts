@@ -20,20 +20,20 @@ export type ScreenEntry = {
 
 export const screens: ScreenEntry[] = [
   { path: '/', label: 'Inlogscherm', group: 'Toegang', figmaNode: '79:553', built: true },
-  { path: '/onboarding', label: 'Onboarding', group: 'Toegang', figmaNode: '81:553', built: false },
+  { path: '/onboarding', label: 'Onboarding', group: 'Toegang', figmaNode: '81:553', built: true },
   {
     path: '/voorwaarden',
     label: 'Algemene voorwaarden',
     group: 'Toegang',
     figmaNode: '82:553',
-    built: false,
+    built: true,
   },
   {
     path: '/disclaimer',
     label: 'Disclaimer (pop-up)',
     group: 'Toegang',
     figmaNode: '83:553',
-    built: false,
+    built: true,
   },
 
   {
@@ -49,7 +49,6 @@ export const screens: ScreenEntry[] = [
     path: '/(tabs)/challenges',
     label: 'Challenges',
     group: 'Tabbladen',
-    figmaNode: '70:525',
     built: false,
   },
   {
@@ -57,7 +56,7 @@ export const screens: ScreenEntry[] = [
     label: 'Profiel',
     group: 'Tabbladen',
     figmaNode: '86:553',
-    built: false,
+    built: true,
   },
 
   {
@@ -65,28 +64,28 @@ export const screens: ScreenEntry[] = [
     label: 'Dagelijkse quote',
     group: 'Overig',
     figmaNode: '92:636',
-    built: false,
+    built: true,
   },
   {
     path: '/weerbericht',
     label: 'Weerbericht vragenlijst',
     group: 'Overig',
     figmaNode: '179:8358',
-    built: false,
+    built: true,
   },
   {
     path: '/overzicht',
     label: 'Overzichtspagina',
     group: 'Overig',
     figmaNode: '137:1105',
-    built: false,
+    built: true,
   },
   {
     path: '/instellingen',
     label: 'Instellingen',
     group: 'Overig',
     figmaNode: '85:553',
-    built: false,
+    built: true,
   },
 ];
 

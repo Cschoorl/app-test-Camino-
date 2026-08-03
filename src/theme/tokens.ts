@@ -21,6 +21,10 @@ export const colors = {
    * cream; this is the flattened result.
    */
   weather: '#A4C7CF',
+  /** Deep purple of the check-ins stat card on the profile screen. */
+  plum: '#795D83',
+  /** Coral header block on the settings screen. */
+  coral: '#F1A08C',
 } as const;
 
 /** Muted variants derived from the ink colour, for secondary copy and rules. */
