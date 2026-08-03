@@ -2,6 +2,9 @@
 
 # dependencies
 node_modules/
+# The web build lands at the repo root so GitHub Pages can serve it from main,
+# and it carries its font assets under a node_modules path. Keep those tracked.
+!/assets/node_modules/
 
 # Expo
 .expo/
