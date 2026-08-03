@@ -1,45 +1,129 @@
-import { Link } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useRouter } from 'expo-router';
+import { Dimensions, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { colors, radius, spacing } from '../src/theme/tokens';
+import { FigmaImage } from '../src/components/FigmaImage';
+import { Pill } from '../src/components/Pill';
+import { colors, fonts, gutter } from '../src/theme/tokens';
 
 /**
- * Placeholder entry screen. Replaced by the first real screen from the Figma
- * file; it exists so the router has a working root while the app is scaffolded.
+ * Inlogscherm v2 (Figma node 79:553).
+ *
+ * A full-bleed gradient hero with a cream card floating over its lower half,
+ * holding the greeting, the sign-in options and the legal note.
  */
-export default function Home() {
+export default function LoginScreen() {
+  const router = useRouter();
+  const insets = useSafeAreaInsets();
+  const { width } = Dimensions.get('window');
+
   return (
-    <SafeAreaView style={styles.safe}>
-      <View style={styles.container}>
-        <Text style={styles.title}>Camino</Text>
-        <Text style={styles.body}>
-          Scaffold staat klaar. Schermen worden hier toegevoegd zodra de Figma-designs
-          gekoppeld zijn.
-        </Text>
-        <Link href="/dev/screens" style={styles.link}>
-          Bekijk alle schermen
-        </Link>
+    <View style={styles.screen}>
+      {/* Gradient hero: 500x1048 in Figma, anchored past the left and top edges. */}
+      <View style={styles.hero} pointerEvents="none">
+        <FigmaImage
+          name="login/gradient-hero"
+          width={width + 100}
+          height={1048}
+          label="Gradient hero"
+          resizeMode="cover"
+          style={styles.heroImage}
+        />
       </View>
-    </SafeAreaView>
+
+      <View style={[styles.card, { paddingBottom: insets.bottom + 24 }]}>
+        <Text style={styles.greeting}>Goedemorgen</Text>
+        <Text style={styles.title}>Een klein moment{'\n'}voor jezelf.</Text>
+        <Text style={styles.subtitle}>Een moment voor jezelf kan veel doen.</Text>
+
+        <View style={styles.actions}>
+          <Pill label="Log in met e-mail" onPress={() => router.push('/onboarding')} />
+          <Text style={styles.divider}>Of login met</Text>
+          <Pill
+            label="Continue with Google"
+            variant="outline"
+            onPress={() => router.push('/onboarding')}
+          />
+          <Pill
+            label="Continue with Apple"
+            variant="outline"
+            onPress={() => router.push('/onboarding')}
+            style={styles.applePill}
+          />
+        </View>
+
+        <Text style={styles.legal}>
+          Door verder te gaan, ga je akkoord met de{' '}
+          <Text style={styles.legalLink} onPress={() => router.push('/voorwaarden')}>
+            Algemene Voorwaarden
+          </Text>{' '}
+          en het{' '}
+          <Text style={styles.legalLink} onPress={() => router.push('/voorwaarden')}>
+            Privacybeleid
+          </Text>{' '}
+          van MIND.
+        </Text>
+      </View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.background },
-  container: { flex: 1, padding: spacing.lg, gap: spacing.md, justifyContent: 'center' },
-  title: { fontSize: 28, fontWeight: '700', color: colors.text },
-  body: { fontSize: 16, color: colors.textMuted, lineHeight: 24 },
-  link: {
-    marginTop: spacing.md,
-    paddingVertical: spacing.md,
-    paddingHorizontal: spacing.lg,
-    backgroundColor: colors.primary,
-    color: colors.primaryText,
-    borderRadius: radius.md,
+  screen: { flex: 1, backgroundColor: colors.white },
+  hero: { position: 'absolute', top: -160, left: -50, right: 0 },
+  heroImage: { borderRadius: 0 },
+  card: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: colors.cream,
+    borderTopLeftRadius: 27,
+    borderTopRightRadius: 27,
+    paddingHorizontal: gutter,
+    paddingTop: 44,
+  },
+  greeting: {
+    fontFamily: fonts.displayItalic,
+    fontSize: 24,
+    color: colors.ink,
+  },
+  title: {
+    fontFamily: fonts.display,
+    fontSize: 36,
+    lineHeight: 40,
+    color: colors.ink,
+    marginTop: 6,
+  },
+  subtitle: {
+    fontFamily: fonts.body,
     fontSize: 16,
-    fontWeight: '600',
+    lineHeight: 24,
+    color: colors.ink,
+    marginTop: 16,
+  },
+  actions: { marginTop: 32, gap: 12, alignItems: 'stretch' },
+  divider: {
+    fontFamily: fonts.bodySemiBold,
+    fontSize: 10,
+    color: colors.ink,
     textAlign: 'center',
-    overflow: 'hidden',
+    marginTop: 10,
+  },
+  applePill: { marginTop: 0 },
+  legal: {
+    fontFamily: fonts.body,
+    fontSize: 11,
+    lineHeight: 15.4,
+    color: colors.ink,
+    textAlign: 'center',
+    marginTop: 24,
+  },
+  legalLink: {
+    fontFamily: fonts.body,
+    fontSize: 11,
+    lineHeight: 15.4,
+    color: colors.ink,
+    textDecorationLine: 'underline',
   },
 });

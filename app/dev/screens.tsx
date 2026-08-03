@@ -1,31 +1,45 @@
-import { Link, Stack } from 'expo-router';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Stack, useRouter } from 'expo-router';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { groupedScreens } from '../../src/screenIndex';
-import { colors, radius, spacing } from '../../src/theme/tokens';
+import { builtCount, groupedScreens } from '../../src/screenIndex';
+import { alpha, colors, fonts, gutter } from '../../src/theme/tokens';
 
 /**
  * Developer screen index: jump straight to any screen without walking the flow.
- * Screens still marked unbuilt are shown greyed out so gaps stay visible.
+ * Screens that are still stubs are marked, so gaps in the sitemap stay visible.
  */
 export default function ScreenIndex() {
+  const router = useRouter();
+  const { built, total } = builtCount();
+
   return (
     <SafeAreaView style={styles.safe}>
       <Stack.Screen options={{ headerShown: true, title: 'Alle schermen' }} />
       <ScrollView contentContainerStyle={styles.content}>
+        <Text style={styles.summary}>
+          {built} van {total} schermen gebouwd
+        </Text>
+
         {groupedScreens().map(({ group, items }) => (
           <View key={group} style={styles.group}>
             <Text style={styles.groupTitle}>{group}</Text>
             {items.map((screen) => (
-              <Link
+              <Pressable
                 key={screen.path}
-                href={screen.path as never}
-                style={[styles.row, !screen.built && styles.rowUnbuilt]}
+                onPress={() => router.push(screen.path as never)}
+                style={({ pressed }) => [styles.row, pressed && styles.rowPressed]}
               >
-                <Text style={styles.rowLabel}>{screen.label}</Text>
-                <Text style={styles.rowPath}>{screen.path}</Text>
-              </Link>
+                <View style={styles.rowMain}>
+                  <Text style={styles.rowLabel}>{screen.label}</Text>
+                  <Text style={styles.rowPath}>{screen.path}</Text>
+                </View>
+                <View style={[styles.tag, screen.built && styles.tagBuilt]}>
+                  <Text style={[styles.tagText, screen.built && styles.tagTextBuilt]}>
+                    {screen.built ? 'gebouwd' : screen.figmaNode ?? 'geen design'}
+                  </Text>
+                </View>
+              </Pressable>
             ))}
           </View>
         ))}
@@ -35,24 +49,56 @@ export default function ScreenIndex() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.background },
-  content: { padding: spacing.lg, gap: spacing.lg },
-  group: { gap: spacing.sm },
-  groupTitle: {
+  safe: { flex: 1, backgroundColor: colors.cream },
+  content: { padding: gutter, gap: 28 },
+  summary: {
+    fontFamily: fonts.body,
     fontSize: 13,
-    fontWeight: '600',
-    color: colors.textMuted,
+    color: alpha.inkMuted,
+  },
+  group: { gap: 8 },
+  groupTitle: {
+    fontFamily: fonts.bodySemiBold,
+    fontSize: 11,
+    color: alpha.inkMuted,
     textTransform: 'uppercase',
-    letterSpacing: 0.5,
+    letterSpacing: 0.6,
+    marginBottom: 4,
   },
   row: {
-    padding: spacing.md,
-    backgroundColor: colors.surface,
-    borderRadius: radius.md,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+    backgroundColor: colors.white,
+    borderRadius: 16,
     borderWidth: 1,
-    borderColor: colors.border,
+    borderColor: alpha.inkHairline,
   },
-  rowUnbuilt: { opacity: 0.45 },
-  rowLabel: { fontSize: 16, fontWeight: '600', color: colors.text },
-  rowPath: { fontSize: 13, color: colors.textMuted },
+  rowPressed: { opacity: 0.6 },
+  rowMain: { flex: 1, gap: 2 },
+  rowLabel: {
+    fontFamily: fonts.bodySemiBold,
+    fontSize: 15,
+    color: colors.ink,
+  },
+  rowPath: {
+    fontFamily: fonts.body,
+    fontSize: 12,
+    color: alpha.inkMuted,
+  },
+  tag: {
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 999,
+    backgroundColor: alpha.inkHairline,
+  },
+  tagBuilt: { backgroundColor: colors.lime },
+  tagText: {
+    fontFamily: fonts.body,
+    fontSize: 10,
+    color: alpha.inkMuted,
+  },
+  tagTextBuilt: { color: colors.ink },
 });
